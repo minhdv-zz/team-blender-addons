@@ -34,7 +34,7 @@ class SharpEdgesFromUvIslands(Operator):
 
         for ob in selected_ob:
             if ob.type != 'MESH':
-                ob.select_set(state=False)
+                ob.select_set(False)
 
         bpy.ops.object.mode_set(mode='OBJECT')
         bpy.ops.object.shade_auto_smooth(use_auto_smooth=True,
@@ -46,7 +46,6 @@ class SharpEdgesFromUvIslands(Operator):
         for ob in mesh_ob:
             me = ob.data
             bm = bmesh.from_edit_mesh(me)
-            uv = bm.loops.layers.uv.verify()
             view_layer.objects.active = ob
 
             bpy.ops.mesh.customdata_custom_splitnormals_clear()
@@ -55,7 +54,7 @@ class SharpEdgesFromUvIslands(Operator):
                 f.smooth = True  # Set all faces shaded smooth
                 for l in f.loops:
                     l.edge.smooth = True  # Remove all sharp edges
-                    if l[uv].select:
+                    if l.uv_select_edge:
                         initial_selection[ob].add(l.index)
 
         bpy.ops.uv.reveal()
@@ -64,19 +63,18 @@ class SharpEdgesFromUvIslands(Operator):
             bpy.ops.uv.seams_from_islands(mark_seams=False, mark_sharp=True)
 
         for ob in selected_ob:
-            ob.select_set(state=True)
+            ob.select_set(True)
         view_layer.objects.active = act_ob
 
         for ob in context.objects_in_mode_unique_data:
             me = ob.data
             bm = bmesh.from_edit_mesh(me)
-            uv = bm.loops.layers.uv.verify()
 
             for f in bm.faces:
                 for l in f.loops:
                     if l.index in initial_selection[ob]:
                         continue
-                    l[uv].select = False
+                    l.uv_select_edge_set(False)
             if self.use_existing_seams:
                 for e in bm.edges:
                     if e.seam:

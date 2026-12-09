@@ -10,7 +10,7 @@ Addon Blender dùng chung của team. Tách riêng khỏi repo skill (`team-skil
 | EdgeFlow | `addons/EdgeFlow` | GPL v3, Benjamin Sauder |
 | Simple Renaming Panel | `addons/simple_renaming_panel` | GPL v3, Matthias Patscheider |
 | Interactive Tools | `addons/interactive_tools` | GPL v3, Maxi Vazquez, Ajfurey |
-| UV Toolkit 2.1.2 | `addons/uv_toolkit` | GPL v3 |
+| UV Toolkit 2.1.4 (Blender 5.0+) | `addons/uv_toolkit` | GPL v3 |
 
 Mỗi addon giữ nguyên file giấy phép của tác giả trong thư mục của nó.
 

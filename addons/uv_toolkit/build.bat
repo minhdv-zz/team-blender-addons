@@ -1,2 +1,2 @@
-blender --command extension build
+"D:\BlenderBuilds\Current\Blender.exe" --command extension build
 explorer %~dp0

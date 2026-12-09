@@ -1,5 +1,6 @@
 import bpy
 
+from .operators.find_shattered_islands import FindShatteredIslands
 from .operators.align_uv import AlignUv
 from .operators.border_seam import BorderSeam
 from .operators.toggle_grid_type import ToggleGridType
@@ -73,7 +74,6 @@ from .ui.panel import (
     UVTOOLKIT_PT_checker_map_square,
     UVTOOLKIT_PT_checker_map_horizontal_rectangle,
     UVTOOLKIT_PT_checker_map_vertical_rectangle,
-    UVTOOLKIT_PT_cleanup,
     UVTOOLKIT_PT_help,
 )
 
@@ -89,6 +89,7 @@ from .addon_preferences import update_addon_category
 
 
 classes = (
+    FindShatteredIslands,
     AlignUv,
     BorderSeam,
     ToggleGridType,
@@ -152,7 +153,6 @@ classes = (
     UVTOOLKIT_PT_checker_map_square,
     UVTOOLKIT_PT_checker_map_horizontal_rectangle,
     UVTOOLKIT_PT_checker_map_vertical_rectangle,
-    UVTOOLKIT_PT_cleanup,
     UVTOOLKIT_PT_help,
     Pie3dView,
     PieUvEditor,

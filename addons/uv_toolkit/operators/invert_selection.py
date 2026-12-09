@@ -41,30 +41,30 @@ class InvertSelection(Operator):
             bpy.ops.object.mode_set(mode='OBJECT')
 
             for ob in selected_ob:
-                ob.select_set(state=False)
+                ob.select_set(False)
 
             for ob in selected_ob:
                 view_layer.objects.active = ob
-                ob.select_set(state=True)
+                ob.select_set(True)
 
                 bpy.ops.object.mode_set(mode='EDIT')
 
                 me = ob.data
                 bm = bmesh.from_edit_mesh(me)
-                uv = bm.loops.layers.uv.verify()
+                bm.loops.layers.uv.verify()
 
-                loops = create_list_of_loops_from_uv_selection(uv, bm.faces)
+                loops = create_list_of_loops_from_uv_selection(bm.faces)
 
                 bpy.ops.uv.select_linked()
 
                 for l in loops:
-                    l[uv].select = False
+                    l.uv_select_edge_set(False)
 
                 bpy.ops.object.mode_set(mode='OBJECT')
-                ob.select_set(state=False)
+                ob.select_set(False)
 
             for ob in selected_ob:
-                ob.select_set(state=True)
+                ob.select_set(True)
 
             bpy.ops.object.mode_set(mode='EDIT')
             view_layer.objects.active = act_ob
